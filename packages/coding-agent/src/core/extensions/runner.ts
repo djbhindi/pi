@@ -1202,6 +1202,7 @@ export class ExtensionRunner {
 	async emitToolResult(event: ToolResultEvent): Promise<ToolResultEventResult | undefined> {
 		const ctx = this.createContext();
 		const currentEvent: ToolResultEvent = { ...event };
+		let terminate: boolean | undefined;
 		let modified = false;
 
 		for (const { ext, handlers } of snapshotEventHandlers(this.extensions, "tool_result")) {
@@ -1232,6 +1233,10 @@ export class ExtensionRunner {
 						currentEvent.usage = handlerResult.usage;
 						modified = true;
 					}
+					if (handlerResult.terminate !== undefined) {
+						terminate = handlerResult.terminate;
+						modified = true;
+					}
 				} catch (err) {
 					const message = err instanceof Error ? err.message : String(err);
 					const stack = err instanceof Error ? err.stack : undefined;
@@ -1255,6 +1260,7 @@ export class ExtensionRunner {
 			structuredContent: currentEvent.structuredContent,
 			isError: currentEvent.isError,
 			usage: currentEvent.usage,
+			terminate,
 		};
 	}
 

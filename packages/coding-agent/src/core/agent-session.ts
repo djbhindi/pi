@@ -807,6 +807,7 @@ export class AgentSession {
 			structuredContent: hookResult ? hookResult.structuredContent : result.structuredContent,
 			isError: hookResult?.isError ?? isError,
 			usage: hookResult?.usage,
+			terminate: hookResult?.terminate,
 		};
 	}
 

@@ -1515,6 +1515,11 @@ export interface ToolResultEventResult {
 	structuredContent?: JsonValue;
 	isError?: boolean;
 	usage?: Usage;
+	/**
+	 * Hint that the agent should stop after the current tool batch.
+	 * Early termination only happens when every finalized tool result in the batch sets this to true.
+	 */
+	terminate?: boolean;
 }
 
 export interface MessageEndEventResult {

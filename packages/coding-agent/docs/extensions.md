@@ -1046,7 +1046,8 @@ In parallel tool mode, `tool_result` and `tool_execution_end` may interleave in 
 `tool_result` handlers chain like middleware:
 - Handlers run in extension load order
 - Each handler sees the latest result after previous handler changes
-- Handlers can return partial patches (`content`, `details`, `structuredContent`, `isError`, or `usage`); omitted fields keep their current values
+- Handlers can return partial patches (`content`, `details`, `structuredContent`, `isError`, `usage`, or `terminate`); omitted fields keep their current values
+- `terminate: true` hints that the agent should stop after the current tool batch; the agent stops early only when every finalized result in the batch is terminating
 - Replacing `content` without returning `structuredContent` drops the structured content, because it may no longer match
 
 Use `ctx.signal` for nested async work inside the handler. This lets Esc cancel model calls, `fetch()`, and other abort-aware operations started by the extension.
